@@ -72,20 +72,14 @@ export default function AdminDashboard() {
 
       setRecentCommandes(
         commandes
-          .sort((a, b) => {
-            const dateA = new Date(a.createdAt || '').getTime()
-            const dateB = new Date(b.createdAt || '').getTime()
-            return dateB - dateA
-          })
-          .slice(0, 5)
+          .slice(0, 2)
       )
 
       // Produits populaires (produits avec peu de stock)
       setProduitsPopulaires(
         produits
-          .filter((p) => (p.inventory?.quantity || 0) > 0)
-          .sort((a, b) => (a.inventory?.quantity || 0) - (b.inventory?.quantity || 0))
-          .slice(0, 5)
+          .filter((p) => (p.inventory?.quantity || 0) > 0 && p.inventory!.quantity <= 20)
+        //   .slice(0, 5)
       )
     } catch (error) {
       console.error('Erreur lors du chargement des données:', error)

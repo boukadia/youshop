@@ -62,6 +62,8 @@ export default function EditProduitPage() {
 
     try {
       setSaving(true)
+    //   console.log("fdata",formData);
+      
       await produitService.update(id, formData)
       alert('Produit mis à jour avec succès!')
       router.push('/admin/produits')
@@ -110,7 +112,7 @@ export default function EditProduitPage() {
               required
               value={formData.nom}
               onChange={(e) => setFormData({ ...formData, nom: e.target.value })}
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-gray-900"
             />
           </div>
 
@@ -124,7 +126,7 @@ export default function EditProduitPage() {
               rows={4}
               value={formData.description}
               onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-gray-900"
             />
           </div>
 
@@ -141,7 +143,7 @@ export default function EditProduitPage() {
                 step="0.01"
                 value={formData.prix}
                 onChange={(e) => setFormData({ ...formData, prix: Number(e.target.value) })}
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-gray-900"
               />
             </div>
 
@@ -154,7 +156,7 @@ export default function EditProduitPage() {
                 required
                 value={formData.categoryId}
                 onChange={(e) => setFormData({ ...formData, categoryId: Number(e.target.value) })}
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-gray-900"
               >
                 <option value="">Sélectionner une catégorie</option>
                 {categories.map((cat) => (

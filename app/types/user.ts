@@ -19,5 +19,4 @@ export interface CreateUserDto {
 export interface UpdateUserDto {
   email?: string
   name?: string
-  role?: Role
 }

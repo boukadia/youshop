@@ -13,6 +13,7 @@ export default function AdminProduitsPage() {
   useEffect(() => {
     loadProduits()
   }, [])
+console.log("prd",produits);
 
   const loadProduits = async () => {
     try {
