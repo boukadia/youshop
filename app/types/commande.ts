@@ -1,40 +1,44 @@
 import { Produit } from "./produit"
 import { User } from "./user"
 
-export type CommandeStatus = "PENDING" | "CONFIRMED" | "SHIPPED" | "DELIVERED" | "CANCELLED"
+export type CommandeStatus = "PENDING" | "PROCESSING" | "PAID" | "SHIPPED" | "DELIVERED" | "CANCELLED"
 
-export interface CommandeItem {
-  id: string
-  produitId: string
+export interface ComProd {
+  id: number
+  commandeId: number
+  produitId: number
   produit?: Produit
-  quantite: number
-  prix: number
+  quantity: number
+  price: number
 }
 
 export interface Commande {
-  id: string
-  userId: string
+  id: number
+  userId: number
   user?: User
-  items: CommandeItem[]
-  total: number
+  produits: ComProd[]
+  totalPrice: number
   status: CommandeStatus
-  adresseLivraison: string
-  telephone: string
   createdAt?: string
-  updatedAt?: string
 }
 
 export interface CreateCommandeDto {
-  items: {
-    produitId: string
-    quantite: number
+  produits: {
+    produitId: number
+    quantity: number
   }[]
-  adresseLivraison: string
-  telephone: string
+  totalPrice: number
 }
 
 export interface UpdateCommandeDto {
   status?: CommandeStatus
-  adresseLivraison?: string
-  telephone?: string
+  addProduits?: {
+    produitId: number
+    quantity: number
+  }[]
+  updateProduits?: {
+    produitId: number
+    quantity: number
+  }[]
+  removeProduitIds?: number[]
 }

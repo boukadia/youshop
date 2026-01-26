@@ -1,21 +1,23 @@
+export type Role = "ADMIN" | "CLIENT"
+
 export interface User {
-  id: string
+  id: number
   email: string
   name: string
-  role: "USER" | "ADMIN"
+  role: Role
   createdAt?: string
-  updatedAt?: string
+  stripeAccountId?: string | null
 }
 
 export interface CreateUserDto {
   email: string
   name: string
   password: string
-  role?: "USER" | "ADMIN"
+  role?: Role
 }
 
 export interface UpdateUserDto {
   email?: string
   name?: string
-  role?: "USER" | "ADMIN"
+  role?: Role
 }

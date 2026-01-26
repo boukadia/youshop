@@ -3,10 +3,16 @@
 import { useAuthStore } from "@/stores/auth.store"
 import { useRouter } from "next/navigation"
 import Link from "next/link"
+import { useEffect, useState } from "react"
 
 export default function Navbar() {
   const { user, logout, isAuthenticated } = useAuthStore()
   const router = useRouter()
+  const [mounted, setMounted] = useState(false)
+
+  useEffect(() => {
+    setMounted(true)
+  }, [])
 
   const handleLogout = () => {
     logout()
@@ -25,7 +31,7 @@ export default function Navbar() {
               <Link href="/shop/produits" className="text-gray-700 hover:text-gray-900 px-3 py-2">
                 Produits
               </Link>
-              {isAuthenticated() && (
+              {mounted && isAuthenticated() && (
                 <>
                   <Link href="/shop/cart" className="text-gray-700 hover:text-gray-900 px-3 py-2">
                     Panier
@@ -41,7 +47,23 @@ export default function Navbar() {
           </div>
 
           <div className="flex items-center space-x-4">
-            {isAuthenticated() ? (
+            {!mounted ? (
+              // Render a placeholder during SSR to match the initial state
+              <>
+                <Link
+                  href="/auth/login"
+                  className="text-gray-700 hover:text-gray-900 px-3 py-2"
+                >
+                  Connexion
+                </Link>
+                <Link
+                  href="/auth/register"
+                  className="bg-black text-white px-4 py-2 rounded-md hover:bg-gray-800 transition"
+                >
+                  Inscription
+                </Link>
+              </>
+            ) : isAuthenticated() ? (
               <>
                 <span className="text-sm text-gray-700">
                   Bonjour, <span className="font-medium">{user?.name}</span>

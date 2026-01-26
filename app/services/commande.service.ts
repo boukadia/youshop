@@ -3,7 +3,7 @@ import { Commande, CreateCommandeDto, UpdateCommandeDto } from "@/types/commande
 
 class CommandeService {
   async getAll(): Promise<Commande[]> {
-    const response = await api.get<Commande[]>("/commandes")
+    const response = await api.get<Commande[]>("/commandes/all")
     return response.data
   }
 

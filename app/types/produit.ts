@@ -1,29 +1,44 @@
+export interface Category {
+  id: number
+  nom: string
+  createdAt?: string
+}
+
+export interface Inventory {
+  id: number
+  productId: number
+  sku: string
+  quantity: number
+  reserved: number
+  createdAt?: string
+}
+
 export interface Produit {
-  id: string
+  id: number
   nom: string
   description: string
   prix: number
-  image?: string
-  stock: number
-  categorie?: string
+  isActive: boolean
+  categoryId: number
+  category?: Category
+  inventory?: Inventory
   createdAt?: string
-  updatedAt?: string
 }
 
 export interface CreateProduitDto {
   nom: string
   description: string
   prix: number
-  image?: string
-  stock: number
-  categorie?: string
+  categoryId: number
+  sku: string
+  quantity?: number
+  reserved?: number
 }
 
 export interface UpdateProduitDto {
   nom?: string
   description?: string
   prix?: number
-  image?: string
-  stock?: number
-  categorie?: string
+  categoryId?: number
+  isActive?: boolean
 }
