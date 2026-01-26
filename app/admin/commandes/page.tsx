@@ -25,6 +25,7 @@ export default function CommandesPage() {
       setLoading(false)
     }
   }
+console.log("com",commandes);
 
   const getStatusBadgeClass = (status: string) => {
     const statusClasses: Record<string, string> = {
@@ -220,7 +221,7 @@ export default function CommandesPage() {
                       <div className="text-sm text-gray-500">{commande.user?.email || ''}</div>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
-                      <div className="text-sm text-gray-900">{commande.items?.length || 0} article(s)</div>
+                      <div className="text-sm text-gray-900">{commande.produits?.length || 0} article(s)</div>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
                       <div className="text-sm font-medium text-gray-900">

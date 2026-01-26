@@ -7,7 +7,7 @@ class ProduitService {
     return response.data
   }
 
-  async getById(id: string): Promise<Produit> {
+  async getById(id: number): Promise<Produit> {
     const response = await api.get<Produit>(`/produits/${id}`)
     return response.data
   }
@@ -17,12 +17,12 @@ class ProduitService {
     return response.data
   }
 
-  async update(id: string, data: UpdateProduitDto): Promise<Produit> {
+  async update(id: number, data: UpdateProduitDto): Promise<Produit> {
     const response = await api.put<Produit>(`/produits/${id}`, data)
     return response.data
   }
 
-  async delete(id: string): Promise<void> {
+  async delete(id: number): Promise<void> {
     await api.delete(`/produits/${id}`)
   }
 
